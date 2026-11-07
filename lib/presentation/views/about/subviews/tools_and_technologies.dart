@@ -1,136 +1,44 @@
 import 'package:flutter/material.dart';
-import 'package:khaled_fouad/presentation/route/route_transitions.dart';
-import 'package:khaled_fouad/presentation/utils/extensions/extensions.dart';
-import 'package:khaled_fouad/presentation/widgets/widgets.dart';
-
 import '../../../configs/configs.dart';
 
 class ToolsAndTechnologies extends StatelessWidget {
-  const ToolsAndTechnologies({
-    super.key,
-    required this.stickController,
-    required this.textController,
-    required this.techController,
-  });
+  const ToolsAndTechnologies(
+      {super.key,
+      required this.stickController,
+      required this.textController,
+      required this.techController});
   final AnimationController stickController;
   final AnimationController textController;
   final AnimationController techController;
+
   @override
-  Widget build(BuildContext context) {
-    return <Widget>[
-      <Widget>[
-        AnimatedHorizontalStick(
-          controller: stickController,
-        ),
-        horizontalSpaceMedium,
-        AnimatedTextSlideBoxTransition(
-          text: ksTools.toUpperCase(),
-          controller: textController,
-          coverColor: kPrimary,
-          textStyle: Theme.of(context).textTheme.bodySmall?.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
-        ),
-      ].addRow(),
-      verticalSpaceMassive,
-      SlideWidget(
-        <Widget>[
-          Text(
-            ksMyTools,
-            style: Theme.of(context).textTheme.bodyLarge,
-          ),
-          verticalSpaceSmall,
-          <Widget>[
-            Text(
-              ksWeapon,
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    fontWeight: FontWeight.w300,
-                  ),
-            ),
-            horizontalSpaceMedium,
-            const FlutterLogo(
-              size: s24,
-            ),
-            // Text(
-            //   ksFlutter.toUpperCase(),
-            //   style: Theme.of(context).textTheme.labelMedium?.copyWith(
-            //     fontWeight: FontWeight.w300,
-            //   ),
-            // ),
-          ].addWrap(),
-          verticalSpaceMedium,
-          <Widget>[
-            <Widget>[
-              Text(
-                ksMobile,
-                maxLines: 3,
-                softWrap: true,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
-              ),
-              verticalSpaceLarge,
-              ...ksMobileTech
-                  .map(
-                    (tech) => Text(tech),
-                  )
-                  .toList(),
-            ]
-                .addColumn(
-                  crossAxisAlignment: context.adaptive(
-                      CrossAxisAlignment.center, CrossAxisAlignment.start),
-                )
-                .addExpanded(),
-            <Widget>[
-              Text(
-                ksWebAndOther,
-                maxLines: 3,
-                softWrap: true,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
-              ),
-              verticalSpaceLarge,
-              <Widget>[
-                ksWebTech
-                    .map((tech) => Text(tech))
-                    .toList()
-                    .addColumn()
-                    .addExpanded(),
-                ksotherWebTech
-                    .map((tech) => Text(tech))
-                    .toList()
-                    .addColumn()
-                    .addExpanded(),
-              ].addRow(
-                crossAxisAlignment: context.adaptive(
-                    CrossAxisAlignment.start, CrossAxisAlignment.start),
-              ),
-            ]
-                .addColumn(
-                  crossAxisAlignment: context.adaptive(
-                      CrossAxisAlignment.center, CrossAxisAlignment.start),
-                )
-                .addExpanded(
-                  flex: 2,
-                ),
-          ].addRow(
-            crossAxisAlignment: CrossAxisAlignment.start,
-          ),
-        ]
-            .addColumn(
-              crossAxisAlignment: CrossAxisAlignment.start,
-            )
-            .addPadding(
-              edgeInsets: context.symmetricPercentPadding(hPercent: s8),
-            ),
-        animation: techController,
-        slidePosition: SlidePosition.bottom,
-      ),
-    ].addColumn(
-      crossAxisAlignment: CrossAxisAlignment.start,
-    );
-  }
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('TOOLS & SKILLS',
+              style: TextStyle(
+                  fontSize: 13, letterSpacing: 2, fontWeight: FontWeight.w600)),
+          const SizedBox(height: 24),
+          const Text('Practical tools for reliable software',
+              style: TextStyle(fontSize: 26, fontWeight: FontWeight.w600)),
+          const SizedBox(height: 24),
+          _skills(ksMobile, ksMobileTech),
+          const SizedBox(height: 24),
+          _skills(ksWebAndOther, [...ksWebTech, ...ksotherWebTech]),
+        ],
+      );
+
+  Widget _skills(String heading, List<String> skills) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(heading,
+              style:
+                  const TextStyle(fontSize: 18, fontWeight: FontWeight.w500)),
+          const SizedBox(height: 12),
+          Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [for (final skill in skills) Chip(label: Text(skill))]),
+        ],
+      );
 }

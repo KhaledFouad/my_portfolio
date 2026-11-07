@@ -15,6 +15,7 @@ class Wrapper extends StatefulWidget {
 
 class _WrapperState extends State<Wrapper> with TickerProviderStateMixin {
   bool _isDrawerOpen = false;
+  bool _isNavigating = false;
   int sectors = 10;
   double screenWidth = s0;
   double sectorWidth = s0;
@@ -47,8 +48,8 @@ class _WrapperState extends State<Wrapper> with TickerProviderStateMixin {
   }
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
+  void initState() {
+    super.initState();
     createStaggeredIntervals();
     _menuController = AnimationController(
       vsync: this,
@@ -59,6 +60,11 @@ class _WrapperState extends State<Wrapper> with TickerProviderStateMixin {
       duration: slideDuration,
     );
     _appBarController = AnimationController(vsync: this, duration: duration300);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
     screenWidth = context.screenWidth;
     sectorWidth = screenWidth / sectors;
   }
@@ -72,6 +78,7 @@ class _WrapperState extends State<Wrapper> with TickerProviderStateMixin {
   }
 
   void onMenuTapped() {
+    if (_isNavigating) return;
     setState(() {
       _isDrawerOpen = !_isDrawerOpen;
     });
@@ -82,30 +89,31 @@ class _WrapperState extends State<Wrapper> with TickerProviderStateMixin {
     }
   }
 
-  void _handleNavigation(String routeName) {
-    _menuController.reverse().then((value) {
-      if (_menuController.status == AnimationStatus.dismissed) {
-        _loadingController.forward();
-        _appBarController.forward();
-        navigate(routeName);
+  Future<void> _handleNavigation(String routeName) async {
+    if (_isNavigating) return;
+    _isNavigating = true;
+    try {
+      await _menuController.reverse().orCancel;
+      if (!mounted) return;
+      setState(() => _isDrawerOpen = false);
+      if (ModalRoute.of(context)?.settings.name == routeName) return;
+      _appBarController.forward();
+      await _loadingController.forward(from: 0).orCancel;
+      if (!mounted) return;
+      await Navigator.pushNamed(context, routeName);
+    } on TickerCanceled {
+      // The route can be removed while its transition is still running.
+    } finally {
+      if (mounted) {
+        _loadingController.reset();
+        _appBarController.reset();
+        _isNavigating = false;
       }
-    });
-  }
-
-  void navigate(String routeName) {
-    _loadingController.addStatusListener((status) {
-      if (status == AnimationStatus.completed) {
-        Navigator.pushNamed(
-          context,
-          routeName,
-        );
-      }
-    });
+    }
   }
 
   void navigateToHomePage() {
-    _loadingController.forward();
-    navigate(Routes.home);
+    _handleNavigation(Routes.home);
   }
 
   @override
@@ -131,9 +139,16 @@ class _WrapperState extends State<Wrapper> with TickerProviderStateMixin {
       ),
       body: <Widget>[
         widget.page,
-        MenuPage(
-          onMenuItemTapped: (index) => _handleNavigation(ksMenu[index].route),
-          animation: _menuController.view,
+        ExcludeSemantics(
+          excluding: !_isDrawerOpen,
+          child: IgnorePointer(
+            ignoring: !_isDrawerOpen,
+            child: MenuPage(
+              onMenuItemTapped: (index) =>
+                  _handleNavigation(ksMenu[index].route),
+              animation: _menuController.view,
+            ),
+          ),
         ),
         <Widget>[
           ...List.generate(

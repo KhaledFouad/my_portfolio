@@ -1,37 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:khaled_fouad/presentation/configs/configs.dart';
-import 'package:khaled_fouad/presentation/utils/extensions/extensions.dart';
 import 'package:khaled_fouad/presentation/views/wrapper.dart';
-import 'package:khaled_fouad/presentation/widgets/widgets.dart';
-
+import 'footer_page.dart';
 import 'introduction_page.dart';
 import 'showcase_projects_page.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({Key? key}) : super(key: key);
+  const HomePage({super.key});
 
   @override
   State<HomePage> createState() => _HomePageState();
 }
 
-class _HomePageState extends State<HomePage>
-    with SingleTickerProviderStateMixin {
+class _HomePageState extends State<HomePage> {
   final _scrollController = ScrollController();
-  List<Widget> mainPages = [];
-  final _key = GlobalKey();
-  bool _isDrawerOpen = false;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    mainPages = [
-      IntroductionPage(
-        onTapSeeMyWorks: _onTapSeeMyWorks,
-      ),
-      const ShowcaseProjectsPage(),
-      const FooterPage(),
-    ];
-  }
+  final _projectsKey = GlobalKey();
 
   @override
   void dispose() {
@@ -39,29 +21,23 @@ class _HomePageState extends State<HomePage>
     super.dispose();
   }
 
-  void onMenuTapped() {
-    setState(() {
-      _isDrawerOpen = !_isDrawerOpen;
-    });
-  }
-
-  void _onTapSeeMyWorks() {
-    _scrollController.animateTo(
-      context.screenHeight,
-      duration: duration500,
-      curve: Curves.easeInOut,
-    );
+  void _showProjects() {
+    final target = _projectsKey.currentContext;
+    if (target != null) {
+      Scrollable.ensureVisible(target,
+          duration: const Duration(milliseconds: 600), curve: Curves.easeInOut);
+    }
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Wrapper(
-      page: mainPages.addListView(
-        key: _key,
-        controller: _scrollController,
-        physics: const ClampingScrollPhysics(),
-        scrollDirection: Axis.vertical,
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Wrapper(
+        page: SingleChildScrollView(
+          controller: _scrollController,
+          child: Column(children: [
+            IntroductionPage(onTapSeeMyWorks: _showProjects),
+            ShowcaseProjectsPage(key: _projectsKey),
+            const FooterPage(),
+          ]),
+        ),
+      );
 }

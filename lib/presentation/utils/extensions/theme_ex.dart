@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:khaled_fouad/presentation/configs/constant_strings.dart';
 
 import '../../configs/configs.dart';
 
@@ -89,8 +88,8 @@ extension ThemeEx on BuildContext {
         fontWeight: bold,
       );
   TextStyle get labelLarge => const TextStyle(
-        fontSize: s26,
-        fontWeight: bold,
+        fontSize: 16,
+        fontWeight: semiBold,
       );
   TextStyle get bodyLarge => const TextStyle(
         fontSize: s18,
@@ -106,7 +105,7 @@ extension ThemeEx on BuildContext {
       );
 
   TextSelectionThemeData textSelectionTheme() {
-    return TextSelectionThemeData(
+    return const TextSelectionThemeData(
       cursorColor: kSecondary,
       selectionColor: kSecondary,
       selectionHandleColor: kSecondary,
@@ -120,18 +119,16 @@ extension ThemeEx on BuildContext {
   }
 
   ColorScheme colorScheme() {
-    return ColorScheme(
+    return const ColorScheme(
       brightness: Brightness.light,
-      primary: kPrimary,
-      onPrimary: kPrimary,
+      primary: Color(0xFF344A39),
+      onPrimary: kWhite,
       secondary: kSecondary,
-      onSecondary: kSecondary,
-      error: kRed,
-      onError: kRed100,
-      background: kWhite,
-      onBackground: kWhite,
-      surface: kGrey100,
-      onSurface: kGrey100,
+      onSecondary: kBlack,
+      error: Color(0xFFB3261E),
+      onError: kWhite,
+      surface: kPrimary,
+      onSurface: kBlack,
     );
   }
 }

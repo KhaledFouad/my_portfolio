@@ -1,186 +1,138 @@
 import 'package:flutter/material.dart';
-import 'package:khaled_fouad/presentation/utils/extensions/extensions.dart';
-import 'package:khaled_fouad/presentation/utils/extensions/layout_adapter_ex.dart';
-import 'package:khaled_fouad/presentation/widgets/widgets.dart';
-
+import 'package:url_launcher/url_launcher.dart';
 import '../../configs/configs.dart';
 
-class IntroductionPage extends StatefulWidget {
-  const IntroductionPage({Key? key, required this.onTapSeeMyWorks})
-      : super(key: key);
+class IntroductionPage extends StatelessWidget {
+  const IntroductionPage({super.key, required this.onTapSeeMyWorks});
   final VoidCallback onTapSeeMyWorks;
+
   @override
-  State<IntroductionPage> createState() => _IntroductionPageState();
+  Widget build(BuildContext context) => Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1120),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(24, 140, 24, 72),
+            child: LayoutBuilder(builder: (context, constraints) {
+              final wide = constraints.maxWidth >= 850;
+              final introduction = Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('SOFTWARE TESTING',
+                      style: TextStyle(
+                          fontSize: 12,
+                          letterSpacing: 3,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF294237))),
+                  const SizedBox(height: 24),
+                  Text('Khaled Fouad',
+                      style: TextStyle(
+                          fontSize: wide ? 56 : 40,
+                          height: 1.15,
+                          fontWeight: FontWeight.w700)),
+                  const SizedBox(height: 20),
+                  const Text('Software Tester',
+                      style:
+                          TextStyle(fontSize: 28, fontWeight: FontWeight.w500)),
+                  const SizedBox(height: 8),
+                  const Text('Manual, API & Automation',
+                      style: TextStyle(fontSize: 17)),
+                  const SizedBox(height: 24),
+                  Text(ksIntro.trim(),
+                      style: const TextStyle(fontSize: 16, height: 1.8)),
+                  const SizedBox(height: 28),
+                  Wrap(spacing: 12, runSpacing: 12, children: [
+                    ElevatedButton.icon(
+                        onPressed: onTapSeeMyWorks,
+                        icon: const Icon(Icons.arrow_downward, size: 18),
+                        label: const Text('See my work')),
+                    OutlinedButton.icon(
+                        onPressed: () =>
+                            launchUrl(Uri(scheme: 'mailto', path: ksWorkEmail)),
+                        icon: const Icon(Icons.mail_outline, size: 18),
+                        label: const Text('Get in touch')),
+                  ]),
+                  const SizedBox(height: 16),
+                  Wrap(spacing: 16, children: [
+                    TextButton(
+                        onPressed: () => launchUrl(Uri.parse(ksGithubLink)),
+                        child: const Text('GitHub')),
+                    TextButton(
+                        onPressed: () => launchUrl(Uri.parse(ksLinkedInLink)),
+                        child: const Text('LinkedIn')),
+                  ]),
+                ],
+              );
+              const workflow = _TestingWorkflow();
+              if (wide) {
+                return Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(flex: 3, child: introduction),
+                      const SizedBox(width: 64),
+                      const Expanded(flex: 2, child: workflow),
+                    ]);
+              }
+              return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    introduction,
+                    const SizedBox(height: 40),
+                    workflow,
+                  ]);
+            }),
+          ),
+        ),
+      );
 }
 
-class _IntroductionPageState extends State<IntroductionPage>
-    with TickerProviderStateMixin {
-  late AnimationController _controller;
-  late AnimationController _controller2;
-  late Animation<double> blueCircleTween;
-  late Animation<double> whiteCircleTween;
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: duration3000,
-    )..forward();
-    _controller2 = AnimationController(
-      vsync: this,
-      duration: duration3000,
-    );
-    blueCircleTween = Tween<double>(
-      begin: 0,
-      end: 1,
-    ).animate(
-      CurvedAnimation(
-        parent: _controller,
-        curve: Curves.fastOutSlowIn,
-      ),
-    );
-    whiteCircleTween = Tween<double>(
-      begin: 0,
-      end: 1,
-    ).animate(
-      CurvedAnimation(
-        parent: _controller2,
-        curve: Curves.fastOutSlowIn,
-      ),
-    );
-    Future.delayed(duration500, () {
-      _controller2.forward();
-    });
-  }
+class _TestingWorkflow extends StatelessWidget {
+  const _TestingWorkflow();
 
   @override
-  void dispose() {
-    _controller.dispose();
-    _controller2.dispose();
-    super.dispose();
-  }
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.all(28),
+        decoration: BoxDecoration(
+            color: kSecondary, borderRadius: BorderRadius.circular(24)),
+        child: const Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('HOW I APPROACH QUALITY',
+                  style: TextStyle(
+                      fontSize: 11,
+                      letterSpacing: 1.5,
+                      fontWeight: FontWeight.w600)),
+              SizedBox(height: 28),
+              _WorkflowStep(Icons.playlist_add_check, 'Design',
+                  'Understand requirements and turn workflows into test scenarios.'),
+              SizedBox(height: 24),
+              _WorkflowStep(Icons.fact_check_outlined, 'Execute',
+                  'Check expected behavior, boundaries and failure paths.'),
+              SizedBox(height: 24),
+              _WorkflowStep(Icons.bug_report_outlined, 'Investigate',
+                  'Reproduce defects, explain their impact and verify fixes.'),
+            ]),
+      );
+}
+
+class _WorkflowStep extends StatelessWidget {
+  const _WorkflowStep(this.icon, this.title, this.description);
+  final IconData icon;
+  final String title;
+  final String description;
 
   @override
-  Widget build(BuildContext context) {
-    TextStyle? titleTextStyle = context.adaptive(
-      Theme.of(context).textTheme.titleMedium,
-      Theme.of(context).textTheme.headlineSmall,
-      md: Theme.of(context).textTheme.titleLarge,
-    );
-    double circleSize = s400;
-    bool codeVisibility = context.adaptive(false, true, md: true);
-    return <Widget>[
-      <Widget>[
-        ScaleTransition(
-          scale: blueCircleTween,
-          child: Container(
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: kSecondary,
-            ),
-          ),
-        ),
-        ScaleTransition(
-          scale: whiteCircleTween,
-          child: Container(
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: kWhite,
-              boxShadow: [
-                BoxShadow(
-                  offset: const Offset(s0, s0),
-                  blurRadius: s50,
-                  spreadRadius: s05,
-                  color: kSecondary,
-                  blurStyle: BlurStyle.outer,
-                ),
-              ],
-            ),
-          ),
-        ),
-      ].addStack().addSizedBox(
-            width: circleSize,
-            height: circleSize,
-          ),
-      <Widget>[
-        <Widget>[
-          AnimatedTextSlideBoxTransition(
-            controller: _controller,
-            coverColor: Theme.of(context).scaffoldBackgroundColor,
-            text: ksFlutterDeveloperAnd,
-            textStyle: titleTextStyle,
-          ),
-          AnimatedTextSlideBoxTransition(
-            controller: _controller,
-            coverColor: Theme.of(context).scaffoldBackgroundColor,
-            text: ksAiMlEnthusiast,
-            textStyle: titleTextStyle,
-          ),
-          verticalSpaceMassive,
-          AnimatedTextSlideBoxTransition(
-            controller: _controller,
-            text: ksIntro,
-            coverColor: Theme.of(context).scaffoldBackgroundColor,
-            textStyle: Theme.of(context).textTheme.bodyLarge,
-            maxLines: 10,
-          ),
-          verticalSpaceMassive,
-          CustomButton(
-            label: ksSeeMyWork,
-            onPressed: widget.onTapSeeMyWorks,
-            icon: kiArrowForward,
-          ),
-          context.percentSizedBox(pHeight: context.adaptive(s12, s10)),
-          <Widget>[
-            AnimatedHoverLink(
-              label: ksGithub,
-              controller: _controller,
-            ).addInkWell(
-              onTap: ksGithubLink.launchWebsite,
-            ),
-            const Text(ksSlash).addCenter().addSizedBox(
-                  width: s50,
-                ),
-            AnimatedHoverLink(
-              label: ksLinkedIn,
-              controller: _controller,
-            ).addInkWell(
-              onTap: ksLinkedInLink.launchWebsite,
-            ),
-            // const Text(ksSlash).addCenter().addSizedBox(
-            //       width: s50,
-            //     ),
-            // AnimatedHoverLink(
-            //   label: ksDiscord,
-            //   controller: _controller,
-            // ).addInkWell(
-            //   onTap: ksDiscordLink.launchWebsite,
-            // ),
-          ].addRow(),
-        ].addColumn(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.start,
-        ),
-        Visibility(visible: codeVisibility, child: const CodeBlock()),
-      ].addRow(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      ),
-    ]
-        .addStack(
-          alignment: Alignment.center,
-        )
-        .addPadding(
-          edgeInsets: context.symmetricPercentPadding(
-            hPercent: context.adaptive(
-              s2,
-              s10,
-              md: s4,
-            ),
-          ),
-        )
-        .addSizedBox(
-          height: context.screenHeight - context.appBarTheme().toolbarHeight!,
-          width: context.screenWidth,
-        );
-  }
+  Widget build(BuildContext context) =>
+      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Icon(icon, size: 26, color: const Color(0xFF294237)),
+        const SizedBox(width: 16),
+        Expanded(
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(title,
+              style:
+                  const TextStyle(fontSize: 19, fontWeight: FontWeight.w600)),
+          const SizedBox(height: 6),
+          Text(description, style: const TextStyle(fontSize: 14, height: 1.7)),
+        ])),
+      ]);
 }

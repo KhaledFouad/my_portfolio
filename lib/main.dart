@@ -32,15 +32,15 @@ class KhaledFOuad extends StatelessWidget {
   Widget build(BuildContext context) {
     return Layout(
       child: MaterialApp(
-        title: 'Khaled Fouad',
+        title: 'Khaled Fouad | Software Tester',
         scrollBehavior: AppScrollBehavior(),
         debugShowCheckedModeBanner: false,
         theme: context.theme(),
-        initialRoute: initialRoute,
+        onGenerateInitialRoutes: (initialRoute) => [
+          RouteGen.generateRoute(RouteSettings(name: initialRoute)),
+        ],
         onGenerateRoute: RouteGen.generateRoute,
       ),
     );
   }
-
-  String get initialRoute => Routes.home;
 }

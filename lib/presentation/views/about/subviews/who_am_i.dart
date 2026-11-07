@@ -111,7 +111,7 @@ class _WhoAmIState extends State<WhoAmI> with TickerProviderStateMixin {
         ),
       ),
       Positioned(
-        top: context.percentHeight(s10),
+        top: context.percentHeight(s4),
         right: context.percentWidth(s8),
         child: OutlinedText(
           text: ksNobody,
@@ -209,13 +209,17 @@ class _WhoAmIState extends State<WhoAmI> with TickerProviderStateMixin {
       ),
       Positioned(
         top: context.percentHeight(s10),
+        left: context.percentWidth(s8),
         right: context.percentWidth(s8),
-        child: OutlinedText(
-          text: ksNobody,
-          fontSize: s100,
-          strokeColor: kSecondary,
-          textColor: kTransparent,
-          fontWeight: FontWeight.w900,
+        child: const FittedBox(
+          fit: BoxFit.scaleDown,
+          child: OutlinedText(
+            text: ksNobody,
+            fontSize: s100,
+            strokeColor: kSecondary,
+            textColor: kTransparent,
+            fontWeight: FontWeight.w900,
+          ),
         ),
       ),
       Container(

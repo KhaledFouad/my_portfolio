@@ -1,5 +1,4 @@
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:intl/intl.dart';
 import 'package:khaled_fouad/data/model/certificate.dart';
 import 'package:khaled_fouad/data/model/experience.dart';
 import 'package:khaled_fouad/data/model/project_info.dart';
@@ -7,28 +6,27 @@ import 'package:khaled_fouad/data/model/quote.dart';
 import 'package:khaled_fouad/data/model/route_model.dart';
 import 'package:khaled_fouad/data/model/showcase_project.dart';
 import 'package:khaled_fouad/data/model/social_media.dart';
+import 'package:khaled_fouad/data/portfolio_projects.dart';
 import 'package:khaled_fouad/presentation/configs/configs.dart';
 import 'package:khaled_fouad/presentation/route/routes.dart';
 
 /// constant strings are prefixed with [ks]
-const String ksFontFamily = "ShantellSans";
+const String ksFontFamily = "Poppins";
 
-const String ksFlutterDeveloperAnd = "Flutter Developer";
-const String ksAiMlEnthusiast = "Software Engineer";
-const String ksAiEnthusiast = "ai enthusiast";
-const String ksTechNerd = "a  Gamer";
-const String ksFlutterDev = "flutter  dev";
+const String ksFlutterDeveloperAnd = "Software Tester";
+const String ksAiMlEnthusiast = "Manual, API & Automation";
+const String ksAiEnthusiast = "a software tester";
+const String ksTechNerd = "curious about quality";
+const String ksFlutterDev = "a Flutter developer";
 const String coffeeAddict = "coffee addict";
-const String ksIntrovert = "a Tech Nerd";
+const String ksIntrovert = "a problem solver";
 const String ksIm = "I'm";
 const String ksIntro = """
-  Hi, I'm Khaled Fouad!
-    - a passionate mobile developer
-    - a CS student from ASU
+I test workflows, APIs and applications with clear scenarios and actionable defect reports. My development background helps me understand how systems behave and where they can fail.
   """;
 const String ksSeeMyWork = "See my work";
 const String ksBrowseProjects = "Browse My Projects";
-const String ksWhatElse = "What else? I have several side projects.";
+const String ksWhatElse = "Testing projects and applications I've built.";
 const String ksSayHello = "Just say Hello to collaborate!";
 const String ksHome = "Home";
 const String ksAbout = "About";
@@ -37,9 +35,8 @@ const String ksCertificates = "Certificates";
 const String ksProject = "My Projects";
 const String ksViewProject = "View Project";
 const String ksCraftedWithLove = "Crafted with Love";
-const String ksRecentProjects = "Here are a selection of my recent projects";
-const String ksCraftedProjects =
-    'Here are some of my carefully crafted projects';
+const String ksRecentProjects = "Selected work";
+const String ksCraftedProjects = 'From test design to business applications';
 // const String ksContact = "Contact Me";
 const String ksAboutMe = "About Me";
 const String ksBgStory = "Background Story";
@@ -52,9 +49,9 @@ const String ksSendMessage = 'Send Message';
 
 const String ksSlash = "/";
 const String ksLetsWork = "Let's work together!";
-const String ksFreelanceAvailability = "I'm available for Freelancing";
+const String ksFreelanceAvailability = "Let's talk software quality";
 const String ksContactInfo = "- Contact Info";
-const String ksWorkEmail = "khaled.fouad20@outlook.com";
+const String ksWorkEmail = "khaledfouad687@gmail.com";
 const String ksWorkPhone = "+201204301549";
 const String ksCreditTo = "- Big Thanks";
 const String ksDavidCobbina = "Ye Lwin Oo";
@@ -64,39 +61,48 @@ const String ksDavidCobbina = "Ye Lwin Oo";
 //     "https://www.behance.net/gallery/63574251/Personal-Portfolio-Website-Design";
 const String ksBuildUsing = "Build using ";
 const String ksWithMuch = " with much ";
-const String ksCC = "©️ 2025 Khaled Fouad";
+const String ksCC = "© 2026 Khaled Fouad";
 const String ksYoung = "There is no power nor strength except with God";
-const String ksNobody = "I'm NOBODY";
+const String ksNobody = "Quality in every workflow";
 const String ksSpecialization =
-    "I specialize in Mobile Technologies and highly passionate about developing quality applications, open-source works and AI.";
+    "I focus on manual, API and automation testing, with practical experience in banking workflows and a background in Flutter development.";
 const String ksWhoAmI = 'Who Am I?';
 const String ksWhatILove = "What I Love To Do";
 const String ksBriefAboutMe =
-    "Hi! I'm a Flutter Software Engineer who is passionate building high-quality mobile apps focusing on user-centric design and performance.";
+    "I'm Khaled Fouad, a Software Tester based in Cairo. I turn requirements into test scenarios, investigate defects and validate fixes across web, mobile and API workflows.";
 const String ksMyLife =
-    "I was graduated from the Faculty of Computers and Information Technology, Ain Shams University, Cairo, Egypt.";
+    "I graduated from Ain Shams University with a Bachelor of Computer and Information Science (2019–2023). My graduation project was graded Excellent, and I have completed military service.";
 const String ksProfession =
-    "I started working as a Flutter Developer since 2022. Later, I fell in love with it. I'm eager to contribute in Flutter community.";
+    "My testing experience includes FAB Misr banking workflows at Valleysoft, BDD automation support at Areeb Technology and hands-on training at NTI. I now work as an Implementation Engineer at MILLENSYS across healthcare software modules, building my understanding of operational workflows.";
 
 const String ksMyTools =
-    "I use a bunch of tools and technologies to make design and implementation process easier. ";
-const String ksWeapon = "My favorite choice of weapon is ";
-const String ksFlutter = "Flutter & Dart";
+    "My toolkit supports test design, API validation, defect investigation and automation. ";
+const String ksWeapon = "Testing with ";
+const String ksFlutter = "Java, SQL and Postman";
 
-const String ksMobile = 'Mobile Technologies';
-const String ksWebAndOther = '              Other Technologies';
-final List<String> ksMobileTech = ['Flutter', 'Dart'];
-final List<String> ksWebTech = [
-  'Firebase',
+const String ksMobile = 'Manual & API testing';
+const String ksWebAndOther = 'Automation & development';
+final List<String> ksMobileTech = [
+  'Test design',
+  'Regression testing',
+  'Postman',
+  'Jira',
   'SQL',
-  'UX',
-  'C++',
+  'UAT support'
+];
+final List<String> ksWebTech = [
+  'Java',
+  'Selenium',
+  'TestNG',
+  'Cucumber',
+  'Gherkin',
+  'JMeter basics',
 ];
 final List<String> ksotherWebTech = [
-  '        ',
-  '    ',
-  '  ',
-  '  ',
+  'Ruby',
+  'Git / GitHub',
+  'CI/CD exposure',
+  'Flutter / Dart',
 ];
 const String ksCoding = "Software Engineering";
 const String ksCodingMobile = "Software\nEngineering";
@@ -151,93 +157,72 @@ final List<RouteModel> ksMenu = [
 
 final List<Experience> ksExperiences = [
   Experience(
+    company: 'MILLENSYS',
+    position: 'Implementation Engineer',
+    startDate: DateTime(2026, 11),
+    endDate: null,
+    responsibilities: [
+      'Work across healthcare software modules covering hospital management (HIS/ERP), clinical records (EMR) and radiology workflows (RIS/PACS).',
+      'Support healthcare software implementation in line with customer operational workflows.',
+    ],
+  ),
+  Experience(
+    company: 'Areeb Technology',
+    position: 'Software Testing Intern · Hybrid',
+    startDate: DateTime(2026, 3),
+    endDate: DateTime(2026, 6),
+    responsibilities: [
+      'Wrote and maintained BDD test scenarios using Cucumber and Gherkin for workflow validation.',
+      'Contributed to Ruby test automation activities and script maintenance.',
+      'Used Git for collaboration and gained practical exposure to CI/CD validation.',
+    ],
+  ),
+  Experience(
+    company: 'Valleysoft | Center of Excellence',
+    position: 'Software Tester (QC Engineer Intern)',
+    startDate: DateTime(2026, 1),
+    endDate: DateTime(2026, 2),
+    responsibilities: [
+      'Executed manual functional and system testing for FAB Misr banking process automation.',
+      'Tested SME Loan and Account Opening journeys, including positive, negative, boundary and role-based scenarios.',
+      'Validated UI rules, workflow transitions and data integrity in a BPM-oriented environment.',
+      'Reported and tracked defects in Jira with reproduction steps, severity, priority and business impact.',
+    ],
+  ),
+  Experience(
+    company: 'National Telecommunication Institute (NTI)',
+    position: 'Software Testing Scholarship Trainee',
+    startDate: DateTime(2025, 10),
+    endDate: DateTime(2026, 1),
+    responsibilities: [
+      'Practiced ISTQB-aligned test design, test data preparation, execution and defect reporting.',
+      'Performed API testing with Postman and basic UI automation with Selenium and TestNG.',
+      'Gained exposure to performance testing basics with JMeter.',
+    ],
+  ),
+  Experience(
     company: 'Freelance',
-    position: 'Flutter Developer',
+    position: 'Flutter Developer & QC',
     type: JobType.remote,
     startDate: DateTime(2025, 4),
-    endDate: null,
+    endDate: DateTime(2025, 10),
     responsibilities: [
-      'Identifying and fixing bugs in existing Flutter applications.',
-      'Refactoring legacy code to improve maintainability and performance.',
-      'Communicating with clients to resolve UI/UX issues efficiently.',
-      'Maintaining clean architecture practices during enhancements.',
+      'Built and delivered cross-platform web and mobile applications.',
+      'Designed and executed functional, UI and regression test cases before delivery.',
+      'Reported defects and re-tested fixes to validate application stability.',
     ],
   ),
   Experience(
-    company: "Data Collector(Hudle Statsbomb)",
-    position: "Part Time",
-    type: JobType.partTime,
-    responsibilities: [
-      "Collecting and annotating real-time sports data during live football matches.",
-      "Maintaining high accuracy and consistency under time-sensitive match environments.",
-      "Collaborating with a global operations team to ensure data quality and delivery.",
-      "Utilizing advanced data collection tools and software to capture match events.",
-    ],
-    startDate: DateTime(2025, 4),
-    endDate: null,
-  ),
-
-  Experience(
-    company: "Flutter Internship(EraaSoft)",
-    position: "Flutter Developer",
-    responsibilities: [
-      "Developed four mobile applications (Tasks App, Vcare App, Ketaby App, and Jobsque App) during a one-month intensive Flutter training program at Eraasoft Company.",
-      "Applied state management techniques using BLoC/Cubit to manage app states across different platforms efficiently.",
-      "Integratedlocal storage solutions with Sqflite andShared Preferences to ensure data persistence and improve app performance.",
-      "Created reusable components to enhance the applications' functionality, maintainability, and scalability.",
-    ],
+    company: 'EraaSoft',
+    position: 'Flutter Developer Intern',
     startDate: DateTime(2023, 9),
-    endDate: DateTime(2023, 10),
-  ),
-  Experience(
-    company: "Flutter Workshop(Orange Digital Center)",
-    position: "Flutter Developer",
+    endDate: DateTime(2023, 12),
     responsibilities: [
-      "Completed 42 hours of flutter workshop and built a learning management application (ODC).",
-      "Constructed a scalable and responsive learning management system application using Flutter, successfully implementing key functionalities including user authentication and real-time data updates, completed within 10 days of intensive workshop training.",
+      'Built cross-platform applications using reusable widgets and structured state management.',
+      'Integrated REST APIs and collaborated using GitHub, code reviews and Agile sprint activities.',
     ],
-    startDate: DateTime(2022, 10),
-    endDate: DateTime(2022, 11),
   ),
-  // Experience(
-  //   company: "Nexus Hub Solution",
-  //   position: "Mid-Senior Flutter Developer",
-  //   responsibilities: [
-  //     "Lead a Coffeem of 2 Flutter developers and worked closely with backend developer and UI/UX designers",
-  //     "Started learning Appwrite, Mobx and dynamic modelling in Flutter",
-  //     "Contributed in Music Player app, HR Management System and E-commerce app",
-  //     "Worked closely with UI/UX designer & Backend developer in developing Travel Agency Proprietary System",
-  //   ],
-  //   startDate: DateTime(2022, 9),
-  //   endDate: DateTime(2023, 4),
-  // ),
-  // Experience(
-  //   company: "App.com.mm",
-  //   position: "Mid-Senior Flutter Developer",
-  //   responsibilities: [
-  //     "Lead and trained a Coffeem of 3 Flutter developers in developing mobile applications",
-  //     "Contributed features in Blogging app & E-commerce app",
-  //     "Worked on the delivery service mobile app",
-  //   ],
-  //   startDate: DateTime(2022, 5),
-  //   endDate: DateTime(2022, 9),
-  // ),
-  // Experience(
-  //   company: "7r48",
-  //   position: "Junior Flutter Developer",
-  //   responsibilities: [
-  //     "Started learning Flutter, GetX, Provider, Bloc and implementing small projects using Flutter",
-  //     "Worked closely with senior mobile developer and backend developer to develop Kaung Myat Denti Dental Clinic System mobile app",
-  //     "Worked on car service management system mobile app",
-  //     "Architected and implemented small projects such as TOTO lottery prediction app using AI backend using python",
-  //     "Implemented small python AI projects - Activity Recognition, Driver Drowsiness Detection, Football match prediction, JSON to excel file converter"
-  //   ],
-  //   type: JobType.remote,
-  //   startDate: DateTime(2019, 10),
-  //   endDate: DateTime(2022, 12),
-  // ),
 ];
-
 final List<Certificate> ksCertificateList = [
   Certificate(
     name: "Flutter Diploma (Amit)",
@@ -251,7 +236,7 @@ final List<Certificate> ksCertificateList = [
     link: "",
   ),
   Certificate(
-    name: "Flutter Worshop (Orange Digital Center)",
+    name: "Flutter Workshop (Orange Digital Center)",
     image: kaOdcCerti,
     link: "",
   ),
@@ -338,8 +323,7 @@ final List<Quote> ksQuotes = [
 
 const String ksFacebookLink =
     'https://www.facebook.com/profile.php?id=100009032951419';
-const String ksGithubLink =
-    'https://github.com/KhaledFouad?tab=overview&from=2022-08-01&to=2022-08-26';
+const String ksGithubLink = 'https://github.com/KhaledFouad';
 const String ksLinkedInLink =
     'https://www.linkedin.com/in/khaled-fouad-870508243/';
 final List<SocialMedia> ksSocialMedia = [
@@ -395,7 +379,6 @@ final List<SocialMedia> ksSocialMedia = [
 
 const String _FLUTTER = 'Flutter';
 const String _DART = 'Dart';
-const String _FIREBASE = 'Firebase';
 // const String _HTML = 'Html';
 // const String _CSS = 'Css';
 // const String _JAVASCRIPT = 'Javascript';
@@ -405,10 +388,9 @@ const String _ME = 'Khaled Fouad';
 const String _ANDROID = 'Android';
 const String _IOS = 'Ios';
 const String _WINDOWS = 'Windows';
-const String _LINUX = 'Linux';
-const String _MAC = 'MacOs';
 const String _WEB = 'Web';
 final List<ShowcaseProject> ksShowcaseProjects = [
+  ...portfolioProjects,
   ShowcaseProject(
     title: 'Vcare',
     image: kaVcare,

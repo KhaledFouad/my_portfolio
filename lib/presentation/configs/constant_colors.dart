@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:khaled_fouad/presentation/utils/extensions/extensions.dart';
 
-final Color kPrimary = '#F4F4EF'.toColor();
-final Color kSecondary = '#C7D3B6'.toColor();
+const Color kPrimary = Color(0xFFF4F4EF);
+const Color kSecondary = Color(0xFFC7D3B6);
 final Color kPrimaryMedium = '#fdffa5'.toColor();
 final Color kCoffee = '#6f4e37'.toColor();
 const Color kTransparent = Colors.transparent;
@@ -12,7 +12,7 @@ const Color kBlossom = Color(0xFF50B7CD);
 const Color kWhite = Colors.white;
 const Color kBlack = Colors.black;
 const Color kBlack12 = Colors.black12;
-const Color kBlack26  = Colors.black26;
+const Color kBlack26 = Colors.black26;
 const Color kDeepBlack = Color(0xFF1F1E2F);
 final Color kGrey50 = Colors.grey.shade50;
 final Color kGrey100 = Colors.grey.shade100;

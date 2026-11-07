@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:khaled_fouad/data/model/showcase_project.dart';
+import 'package:khaled_fouad/presentation/configs/constant_strings.dart';
 import 'package:khaled_fouad/presentation/utils/extensions/extensions.dart';
 import 'package:khaled_fouad/presentation/views/about/about_view.dart';
 import 'package:khaled_fouad/presentation/views/certificates/certificates_view.dart';
@@ -14,18 +15,32 @@ import 'route_transitions.dart';
 class RouteGen {
   static Route<dynamic> generateRoute(RouteSettings settings) {
     final arguments = settings.arguments;
-    switch (settings.name) {
+    final path = Uri.tryParse(settings.name ?? '/')?.path ?? '/';
+    if (path.startsWith('${Routes.projectDetails}/')) {
+      final slug = path.substring(Routes.projectDetails.length + 1);
+      for (final project in ksShowcaseProjects) {
+        if (project.slug == slug) {
+          return _buildRoute(ProjectDetailsView(project: project),
+              settings: settings);
+        }
+      }
+      return _buildRoute(const ErrorView(), settings: settings);
+    }
+    switch (path) {
       case Routes.home:
         return _buildRoute(const HomePage(), settings: settings);
       case Routes.projects:
         return _buildRoute(const ProjectsView(), settings: settings);
       case Routes.projectDetails:
+        if (arguments is! ShowcaseProject) {
+          return _buildRoute(const ErrorView(), settings: settings);
+        }
         return _buildRoute(
           ProjectDetailsView(
-            project: arguments as ShowcaseProject,
+            project: arguments,
           ),
           settings: RouteSettings(
-            name: '${settings.name}/${arguments.title}',
+            name: '${Routes.projectDetails}/${arguments.slug}',
           ),
         );
       case Routes.experience:

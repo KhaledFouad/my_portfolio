@@ -167,7 +167,7 @@ class MobileExperienceStepCard extends StatelessWidget {
             ),
             horizontalSpaceMassive,
             Text(
-              "${experience.startDate.toMonthAndYearOrPresent()} - ${experience.endDate!.toMonthAndYearOrPresent()}",
+              "${experience.startDate.toMonthAndYearOrPresent()} - ${experience.endDate.toMonthAndYearOrPresent()}",
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     fontWeight: FontWeight.w200,
                   ),
