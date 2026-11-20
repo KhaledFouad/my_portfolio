@@ -73,7 +73,7 @@ const String ksBriefAboutMe =
 const String ksMyLife =
     "I graduated from Ain Shams University with a Bachelor of Computer and Information Science (2019–2023). My graduation project was graded Excellent, and I have completed military service.";
 const String ksProfession =
-    "My testing experience includes FAB Misr banking workflows at Valleysoft, BDD automation support at Areeb Technology and hands-on training at NTI. I now work as an Implementation Engineer at MILLENSYS across healthcare software modules, building my understanding of operational workflows.";
+    "My testing experience includes healthcare workflows at MILLENSYS, FAB Misr banking workflows at Valleysoft, BDD automation support at Areeb Technology and hands-on training at NTI. I currently perform primarily manual testing across MILLENSYS healthcare software modules.";
 
 const String ksMyTools =
     "My toolkit supports test design, API validation, defect investigation and automation. ";
@@ -158,12 +158,13 @@ final List<RouteModel> ksMenu = [
 final List<Experience> ksExperiences = [
   Experience(
     company: 'MILLENSYS',
-    position: 'Implementation Engineer',
+    position: 'Software Tester',
     startDate: DateTime(2026, 11),
     endDate: null,
     responsibilities: [
-      'Work across healthcare software modules covering hospital management (HIS/ERP), clinical records (EMR) and radiology workflows (RIS/PACS).',
-      'Support healthcare software implementation in line with customer operational workflows.',
+      'Execute primarily manual functional, smoke, regression and end-to-end testing across HIS/ERP, EMR, RIS and PACS healthcare software modules.',
+      'Translate operational workflows and requirements into positive, negative and boundary test scenarios; validate UI behavior, workflow transitions and data accuracy.',
+      'Document defects with clear reproduction steps and evidence, then retest fixes to confirm resolution.',
     ],
   ),
   Experience(
