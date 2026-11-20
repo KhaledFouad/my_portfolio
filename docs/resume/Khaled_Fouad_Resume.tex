@@ -1,145 +1,99 @@
-% Use with the resume.cls already present in your Overleaf project.
-\documentclass{resume}
-\usepackage{multicol}
-\usepackage[left=0.4in,top=0.4in,right=0.4in,bottom=0.4in]{geometry}
-\newcommand{\tab}[1]{\hspace{.2667\textwidth}\rlap{#1}}
-\newcommand{\itab}[1]{\hspace{0em}\rlap{#1}}
+% ATS-friendly resume. Use with the resume.cls already present in Overleaf.
+\documentclass[10pt]{resume}
+\usepackage[T1]{fontenc}
+\usepackage[margin=0.6in]{geometry}
+\input{glyphtounicode}
+\pdfgentounicode=1
 
 \name{Khaled Ahmed Fouad}
-
-\address{+20 120 430 1549 \\ Cairo, Egypt}
-\address{
-\href{mailto:khaledfouad687@gmail.com}{khaledfouad687@gmail.com} \\
-\href{https://www.linkedin.com/in/khaled-fouad-870508243/}{LinkedIn: khaled-fouad} \\
-\href{https://github.com/KhaledFouad}{GitHub: KhaledFouad}
-}
 \address{Software Tester | Manual, API \& Automation Testing}
+\address{Cairo, Egypt | +20 120 430 1549 | \href{mailto:khaledfouad687@gmail.com}{khaledfouad687@gmail.com}}
+\address{\href{https://www.linkedin.com/in/khaled-fouad-870508243/}{linkedin.com/in/khaled-fouad-870508243} | \href{https://github.com/KhaledFouad}{github.com/KhaledFouad}}
 
 \begin{document}
 
-\begin{rSection}{Summary}
-Software Tester with hands-on experience in manual functional, system, smoke, and regression testing, test case design, and defect reporting. Currently perform primarily manual testing across MILLENSYS healthcare modules, including HIS/ERP, EMR, RIS, and PACS. Experienced in API testing with Postman and UI automation projects using Java, Selenium, and TestNG, with internship exposure to BDD automation using Cucumber and Ruby. Previously tested banking workflows for FAB Misr and tracked defects in Jira.
+\begin{rSection}{Professional Summary}
+Software Tester experienced in manual functional, system, smoke, regression, and end-to-end testing across healthcare and banking workflows. Skilled in test case design, defect reporting and retesting, API testing with Postman, and UI automation using Java, Selenium WebDriver, and TestNG. Domain experience includes HIS/ERP, EMR, RIS/PACS, SME loans, and account-opening workflows.
 \end{rSection}
 
-\begin{rSection}{Skills}
-\begin{tabular}{ @{} >{\bfseries}l @{\hspace{6pt}} p{0.75\textwidth} }
-
-Software Testing: &
-SDLC, manual testing (functional/system/smoke/regression), test planning, test case design/execution, positive/negative/boundary scenarios, defect tracking/reporting, defect retesting, requirements validation (BRD), UAT support, API testing (Postman), workflow-based system testing, healthcare and banking workflow validation, BDD (Cucumber/Gherkin), automation support (Ruby, Selenium, TestNG), performance testing basics (JMeter), test documentation. \\[4pt]
-
-Programming: & Java, SQL, Ruby, Dart, JavaScript (basic), Python (basic). \\[4pt]
-
-Tools: & Jira, Postman, Git, GitHub, Cucumber, Selenium, TestNG, JMeter, VS Code, Android Studio, Trello. \\[4pt]
-
-Platforms \& Methods: & Web testing, mobile app testing, BPM-oriented environments, Agile workflow, CI/CD exposure. \\
-
-\end{tabular}
+\begin{rSection}{Technical Skills}
+\textbf{Testing:} Manual Testing, Functional Testing, System Testing, Smoke Testing, Regression Testing, End-to-End Testing, Test Case Design and Execution, Positive/Negative/Boundary Testing, Defect Lifecycle, Requirements Validation, UAT Support.\\
+\textbf{API, Database \& Performance:} Postman, REST API Testing, SQL, MySQL Workbench, JMeter fundamentals.\\
+\textbf{Automation \& Tools:} Java, Selenium WebDriver, TestNG, Maven, Cucumber, Gherkin, Ruby, Jira, Git, GitHub.\\
+\textbf{Domains \& Methods:} Healthcare Systems (HIS/ERP, EMR, RIS, PACS), Banking Workflows, Agile, BDD, CI/CD fundamentals.
 \end{rSection}
 
-\begin{rSection}{Experience}
+\begin{rSection}{Professional Experience}
 
-\textbf{Software Tester} \hfill Nov 2026 -- Present \\
-\href{https://www.millensys.com/}{MILLENSYS} \\
-\textit{Healthcare software and IT solutions}
+\textbf{Software Tester, \href{https://www.millensys.com/}{MILLENSYS}} \hfill Nov 2026 -- Present
 \begin{itemize}
     \itemsep -3pt {}
-    \item Execute primarily manual functional, smoke, regression, and end-to-end testing across HIS/ERP, EMR, RIS, and PACS healthcare software modules.
-    \item Translate operational workflows and requirements into positive, negative, and boundary test scenarios; validate UI behavior, workflow transitions, and data accuracy.
-    \item Document defects with clear reproduction steps and evidence, communicate findings, and retest fixes to confirm resolution.
+    \item Execute manual functional, smoke, regression, and end-to-end testing across HIS/ERP, EMR, RIS, and PACS healthcare modules.
+    \item Convert requirements and operational workflows into positive, negative, and boundary test scenarios; validate user interfaces, workflow transitions, and data accuracy.
+    \item Document defects with reproducible steps and evidence, communicate findings to stakeholders, and retest fixes to confirm resolution.
 \end{itemize}
 
-\textbf{Software Testing Intern} \hfill Mar 2026 -- Jun 2026 \\
-\href{https://www.areebtechnology.com/}{Areeb Technology} \hfill \textit{Hybrid}
+\textbf{Software Testing Intern, \href{https://www.areebtechnology.com/}{Areeb Technology}} \hfill Mar 2026 -- Jun 2026
 \begin{itemize}
     \itemsep -3pt {}
-    \item Wrote and maintained BDD test scenarios using \textbf{Cucumber} and Gherkin for workflow validation.
-    \item Contributed to test automation activities and script maintenance using \textbf{Ruby}.
-    \item Used \textbf{Git} for version control and collaboration within the testing workflow.
-    \item Gained practical exposure to \textbf{CI/CD pipelines} and automated validation in continuous delivery environments.
+    \item Wrote and maintained BDD scenarios using Cucumber and Gherkin; supported Ruby automation scripts for workflow validation.
+    \item Used Git for collaboration and worked with automated validation activities in a CI/CD environment.
 \end{itemize}
 
-\textbf{Software Tester (QC Engineer Intern)} \hfill Jan 2026 -- Feb 2026 \\
-\href{https://www.valleysoft-eg.com/newsroom/detail?id=1ZcqkrVKCIzzacvBPRhT}{Valleysoft | Center of Excellence} (Onsite) \hfill \textit{Internship} \\
-\textit{Client/Project: FAB Misr (Banking Process Automation)}
+\textbf{Software Tester (QC Engineer Intern), \href{https://www.valleysoft-eg.com/newsroom/detail?id=1ZcqkrVKCIzzacvBPRhT}{Valleysoft}} \hfill Jan 2026 -- Feb 2026\\
+\textit{Client: FAB Misr | Banking Process Automation}
 \begin{itemize}
     \itemsep -3pt {}
-    \item Executed manual \textbf{functional} and \textbf{system testing} for a banking automation project for \textbf{FAB Misr}.
-    \item Tested \textbf{SME Loan} workflows end-to-end, covering positive/negative, boundary, and edge-case scenarios across business rules and process validations.
-    \item Tested \textbf{Account Opening} journeys; validated UI rules, workflow transitions, and data integrity across different user roles.
-    \item Reported and tracked defects in \textbf{Jira} with clear preconditions, steps to reproduce, severity, priority, and business impact.
-    \item Built strong understanding of workflow-based banking systems and adapted quickly to business and testing requirements in a \textbf{BPM-oriented} environment.
+    \item Performed manual functional and system testing for SME Loan and Account Opening workflows, covering positive, negative, boundary, and edge cases.
+    \item Validated business rules, role-based journeys, user-interface behavior, workflow transitions, and data integrity in a BPM-oriented system.
+    \item Reported and tracked defects in Jira with preconditions, reproduction steps, severity, priority, and business impact; retested resolved issues.
 \end{itemize}
 
-\textbf{Software Testing Scholarship Trainee} \hfill Oct 2025 -- Jan 2026 \\
-\href{https://nti.sci.eg/}{National Telecommunication Institute (NTI), Egypt} \hfill \textit{Scholarship}
+\textbf{Software Testing Scholarship Trainee, \href{https://nti.sci.eg/}{NTI}} \hfill Oct 2025 -- Jan 2026
 \begin{itemize}
     \itemsep -3pt {}
-    \item Practiced ISTQB-aligned testing activities including test design, test data preparation, execution, and defect reporting.
-    \item Performed hands-on \textbf{API testing} using \textbf{Postman} and basic UI automation using \textbf{Selenium} and \textbf{TestNG}.
-    \item Gained exposure to \textbf{performance testing basics} using \textbf{JMeter}.
+    \item Applied ISTQB-aligned practices for test design, test data preparation, execution, and defect reporting.
+    \item Tested REST APIs using Postman, created basic Selenium and TestNG UI tests, and practiced performance-testing fundamentals with JMeter.
 \end{itemize}
 
-\textbf{Flutter Developer \& QC} \hfill Apr 2025 -- Oct 2025\\
-\textit{Freelance} \hfill Cairo, Egypt
+\textbf{Flutter Developer \& QC, Freelance} \hfill Apr 2025 -- Oct 2025
 \begin{itemize}
     \itemsep -3pt {}
-    \item Built and delivered cross-platform applications for web and mobile platforms.
-    \item Designed and executed manual test cases covering functional, UI, and regression scenarios before delivery.
-    \item Reported defects with clear steps to reproduce and re-tested fixes to ensure stability and quality.
+    \item Built web and mobile applications and executed functional, user-interface, and regression test cases before delivery.
+    \item Reported defects with reproducible steps and retested fixes to verify product stability.
 \end{itemize}
 
-\textbf{Flutter Developer} \hfill Sep 2023 -- Dec 2023\\
-\href{https://www.eraasoft.com/}{EraaSoft} \hfill \textit{Internship}
+\textbf{Flutter Developer Intern, \href{https://www.eraasoft.com/}{EraaSoft}} \hfill Sep 2023 -- Dec 2023
 \begin{itemize}
     \itemsep -3pt {}
-    \item Built cross-platform applications using Flutter with reusable widgets and structured state management.
-    \item Integrated REST APIs and collaborated in an Agile workflow.
-    \item Used GitHub for version control and participated in code reviews and sprint activities.
+    \item Built cross-platform applications, integrated REST APIs, and collaborated in Agile sprints using GitHub.
 \end{itemize}
 
 \end{rSection}
 
-\begin{rSection}{Projects}
+\begin{rSection}{Selected Testing Projects}
 \begin{itemize}
     \itemsep -3pt {}
 
-\item \textbf{\href{https://github.com/KhaledFouad/Swag_Labs}{Swag Labs -- UI Automation Testing (Selenium + TestNG)}}
-\hfill \textit{Automation Testing | Dec 2025}\\
-Built a Java-based UI automation project using Maven and TestNG suites; organized tests under \texttt{src} and maintained suite execution through TestNG configuration.
+    \item \textbf{\href{https://github.com/KhaledFouad/Noon_Automation}{Noon.com UI Automation}} \hfill \textit{Java, Selenium, TestNG, Maven | 2026}\\
+    Automated end-to-end guest flows using the Page Object Model, explicit waits, and data-driven tests with TestNG DataProvider.
 
-\item \textbf{\href{https://github.com/KhaledFouad/Noon_Automation}{Noon.com -- UI Automation Testing (Selenium + TestNG)}}
-\hfill \textit{Automation Testing | 2026}\\
-Automated end-to-end guest-user flows using Java Selenium WebDriver, TestNG, and Maven; implemented POM with explicit waits and data-driven testing using TestNG DataProvider.
+    \item \textbf{\href{https://github.com/KhaledFouad/Spotify-API-testing}{Spotify Web API Testing}} \hfill \textit{Postman | Nov 2025}\\
+    Built a Postman collection to validate authentication, HTTP status codes, response data, and JSON schemas.
 
-\item \textbf{\href{https://github.com/KhaledFouad/Spotify-API-testing}{Spotify Web API -- Postman Testing Collection}}
-\hfill \textit{API Testing | Nov 2025}\\
-Built a Postman collection to validate endpoints covering authentication, status codes, and JSON schema checks.
-
-\item \textbf{\href{https://github.com/KhaledFouad/Swagger-API-Testing-.git}{Swagger Petstore API -- Postman Testing Collection}}
-\hfill \textit{API Testing | Nov 2025}\\
-Created positive and negative test scenarios for pets, store, and users; validated responses and documented defects in Jira.
-
-\item \textbf{\href{https://drive.google.com/drive/folders/1hQUARhwTvsrnhaWD-K400mR1Mp9_t0RT?usp=sharing}{Banking Loan Management System}}
-\hfill \textit{Database Testing | Nov 2025}\\
-Designed a database test plan and executed 60 SQL test cases in MySQL Workbench; created UAT scenarios for onboarding, loan setup, repayments, and late-fee handling.
+    \item \textbf{\href{https://drive.google.com/drive/folders/1hQUARhwTvsrnhaWD-K400mR1Mp9_t0RT?usp=sharing}{Banking Loan Management System}} \hfill \textit{SQL, UAT | Nov 2025}\\
+    Designed a database test plan, executed 60 SQL test cases in MySQL Workbench, and created UAT scenarios for onboarding, loan setup, repayments, and late fees.
 
 \end{itemize}
 \end{rSection}
 
 \begin{rSection}{Education}
-{\bf Bachelor of Computer and Information Science} \hfill 2019 -- 2023\\
-Ain Shams University \\
-Graduation Project Grade: Excellent \\
-\textbf{Military Status:} Completed
+\textbf{Bachelor of Computer and Information Science, Ain Shams University} \hfill 2019 -- 2023\\
+Graduation Project: Excellent | Military Service: Completed
 \end{rSection}
 
-\begin{rSection}{Courses And Certificates}
-\begin{itemize}
-    \itemsep -3pt {}
-    \item \textbf{ISTQB Foundation Level} \hfill \textit{In Progress}
-    \item \textbf{AMIT -- Flutter Diploma} \hfill Jul 2022 -- Dec 2022
-    \item \textbf{EGFWD / Udacity}: UI/UX Nanodegree
-\end{itemize}
+\begin{rSection}{Training \& Certifications}
+\textbf{ISTQB Foundation Level} (In Progress) | \textbf{AMIT Flutter Diploma} (2022) | \textbf{EGFWD/Udacity UI/UX Nanodegree}
 \end{rSection}
 
 \end{document}

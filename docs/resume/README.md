@@ -2,7 +2,16 @@
 
 `Khaled_Fouad_Resume.tex` is the complete revised LaTeX source. Paste it into the existing Overleaf project, which must retain its `resume.cls` file.
 
-The CV targets software testing roles. The headline and summary emphasize manual testing, API testing, automation projects, and previous QA experience. Skills appear immediately after the summary, followed by experience, projects, education, and certificates. The MILLENSYS role is recorded as Software Tester and emphasizes the primarily manual nature of the work. The completed Areeb internship uses past tense. Existing skills, projects, and dates are retained from the supplied CV.
+The CV targets software testing roles. The headline and summary emphasize manual testing, API testing, automation projects, and previous QA experience. Skills appear immediately after the summary, followed by experience, selected projects, education, and training. The MILLENSYS role is recorded as Software Tester and emphasizes the primarily manual nature of the work. The completed Areeb internship uses past tense.
+
+## ATS and length decisions
+
+- The document uses a single-column layout, standard section names, visible contact URLs, and no tables, icons, graphics, or text boxes.
+- PDF text extraction is enabled through `glyphtounicode`, and the source uses a readable 10-point base font with balanced margins.
+- Experience bullets begin with action verbs and include role-specific keywords without keyword stuffing or unsupported metrics.
+- Repetitive project entries were removed. Noon UI Automation, Spotify API Testing, and the Banking Loan Management System remain because together they demonstrate UI automation, API testing, SQL, and UAT.
+- Older development experience and non-testing training are compressed rather than allowed to dominate the document.
+- The source was reduced from 145 to 99 lines and is designed for a maximum of two pages with the existing Overleaf `resume.cls`.
 
 ## MILLENSYS scope
 
@@ -10,7 +19,7 @@ The CV targets software testing roles. The headline and summary emphasize manual
 - The entry describes primarily manual functional, smoke, regression, and end-to-end testing. Product categories are based on the official company catalogue: HIS/ERP, EMR, and RIS/PACS.
 - Responsibilities cover test-scenario design, UI/workflow/data validation, defect documentation, and fix retesting. The entry does not claim unconfirmed automation, performance testing, integrations, measurable achievements, or proficiency in HL7/DICOM or SQL Server at MILLENSYS.
 
-No PDF was generated: the local environment has no LaTeX compiler, and the supplied files do not include `resume.cls`. Page count and layout need checking in the existing Overleaf project after replacing the source.
+No PDF was generated locally because the environment has no LaTeX compiler and the repository does not include `resume.cls`. Confirm the final page count in the existing Overleaf project because custom class spacing can vary.
 
 ## Research sources
 
