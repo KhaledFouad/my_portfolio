@@ -2,7 +2,7 @@
 
 `Khaled_Fouad_Resume.tex` is the complete revised LaTeX source. Paste it into the existing Overleaf project, which must retain its `resume.cls` file.
 
-The CV targets software testing roles. The summary emphasizes the current Meras role, API and performance testing, automation projects, and previous QA experience. Skills appear immediately after the summary, followed by experience, selected projects, education, and training. The completed Areeb internship uses past tense.
+The CV targets software testing roles. The summary emphasizes the current Meras Global co. role, API and performance testing, automation projects, and previous QA experience. Skills appear immediately after the summary, followed by experience, selected projects, education, and training. The completed Areeb internship uses past tense.
 
 ## ATS and length decisions
 
@@ -13,11 +13,11 @@ The CV targets software testing roles. The summary emphasizes the current Meras 
 - Older development experience and non-testing training are compressed rather than allowed to dominate the document.
 - The source is designed for a maximum of two pages with the existing Overleaf `resume.cls`.
 
-## Meras scope
+## Meras Global co. scope
 
-- Khaled confirmed working at Meras since October. The start date is recorded as October 2026, using the current conversation year.
+- Khaled confirmed working at Meras Global co. since October. The start date is recorded as October 2026, using the current conversation year.
 - The role covers gold e-commerce platforms, ERP dashboards, API testing, and performance testing. The supplied phrase "erb dashboard" is interpreted as ERP dashboards.
-- The entry uses the supplied scope without adding unconfirmed tools, specific business flows, metrics, or achievements. Existing JMeter fundamentals remain a general skill, not a claim about the tools used at Meras.
+- The entry uses the supplied scope without adding unconfirmed tools, specific business flows, metrics, or achievements. Existing JMeter fundamentals remain a general skill, not a claim about the tools used at Meras Global co.
 
 No PDF was generated locally because the environment has no LaTeX compiler and the repository does not include `resume.cls`. Confirm the final page count in the existing Overleaf project because custom class spacing can vary.
 

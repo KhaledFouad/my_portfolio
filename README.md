@@ -55,7 +55,7 @@ I am currently preparing for the ISTQB Foundation Level certification.
 
 ## 💼 Current Role
 
-### Software Tester — Meras
+### Software Tester — Meras Global co.
 
 `October 2026 – Present`
 

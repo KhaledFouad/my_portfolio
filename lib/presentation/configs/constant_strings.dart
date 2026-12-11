@@ -73,7 +73,7 @@ const String ksBriefAboutMe =
 const String ksMyLife =
     "I graduated from Ain Shams University with a Bachelor of Computer and Information Science (2019–2023). My graduation project was graded Excellent, and I have completed military service.";
 const String ksProfession =
-    "I currently work as a Software Tester at Meras, testing gold e-commerce platforms and ERP dashboards, including API and performance testing. My previous experience includes FAB Misr banking workflows at Valleysoft, BDD automation support at Areeb Technology and hands-on training at NTI.";
+    "I currently work as a Software Tester at Meras Global co., testing gold e-commerce platforms and ERP dashboards, including API and performance testing. My previous experience includes FAB Misr banking workflows at Valleysoft, BDD automation support at Areeb Technology and hands-on training at NTI.";
 
 const String ksMyTools =
     "My toolkit supports test design, API validation, defect investigation and automation. ";
@@ -157,7 +157,7 @@ final List<RouteModel> ksMenu = [
 
 final List<Experience> ksExperiences = [
   Experience(
-    company: 'Meras',
+    company: 'Meras Global co.',
     position: 'Software Tester',
     startDate: DateTime(2026, 10),
     endDate: null,
