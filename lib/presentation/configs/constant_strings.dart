@@ -65,7 +65,7 @@ const String ksCC = "© 2026 Khaled Fouad";
 const String ksYoung = "There is no power nor strength except with God";
 const String ksNobody = "Quality in every workflow";
 const String ksSpecialization =
-    "I focus on manual, API and automation testing, with practical experience in banking workflows and a background in Flutter development.";
+    "I focus on manual, API, performance and automation testing, with practical experience in gold e-commerce platforms, ERP dashboards and banking workflows, alongside a background in Flutter development.";
 const String ksWhoAmI = 'Who Am I?';
 const String ksWhatILove = "What I Love To Do";
 const String ksBriefAboutMe =
@@ -73,7 +73,7 @@ const String ksBriefAboutMe =
 const String ksMyLife =
     "I graduated from Ain Shams University with a Bachelor of Computer and Information Science (2019–2023). My graduation project was graded Excellent, and I have completed military service.";
 const String ksProfession =
-    "My testing experience includes healthcare workflows at MILLENSYS, FAB Misr banking workflows at Valleysoft, BDD automation support at Areeb Technology and hands-on training at NTI. I currently perform primarily manual testing across MILLENSYS healthcare software modules.";
+    "I currently work as a Software Tester at Meras, testing gold e-commerce platforms and ERP dashboards, including API and performance testing. My previous experience includes FAB Misr banking workflows at Valleysoft, BDD automation support at Areeb Technology and hands-on training at NTI.";
 
 const String ksMyTools =
     "My toolkit supports test design, API validation, defect investigation and automation. ";
@@ -157,14 +157,14 @@ final List<RouteModel> ksMenu = [
 
 final List<Experience> ksExperiences = [
   Experience(
-    company: 'MILLENSYS',
+    company: 'Meras',
     position: 'Software Tester',
-    startDate: DateTime(2026, 11),
+    startDate: DateTime(2026, 10),
     endDate: null,
     responsibilities: [
-      'Execute primarily manual functional, smoke, regression and end-to-end testing across HIS/ERP, EMR, RIS and PACS healthcare software modules.',
-      'Translate operational workflows and requirements into positive, negative and boundary test scenarios; validate UI behavior, workflow transitions and data accuracy.',
-      'Document defects with clear reproduction steps and evidence, then retest fixes to confirm resolution.',
+      'Test e-commerce platforms for selling gold and ERP dashboards.',
+      'Perform API testing for the applications and their services.',
+      'Perform performance testing to assess application responsiveness and stability.',
     ],
   ),
   Experience(

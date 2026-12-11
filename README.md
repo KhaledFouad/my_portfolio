@@ -3,7 +3,7 @@
 <p align="center">
   <a href="https://readme-typing-svg.demolab.com">
     <img
-      src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&duration=2600&pause=700&center=true&vCenter=true&width=850&lines=Software+Tester+%7C+Manual%2C+API+%26+Automation+Testing;Software+Tester+%7C+Healthcare+Software;Selenium+%7C+TestNG+%7C+Postman+%7C+Cucumber;Flutter+%26+UX+Background+%7C+User-First+Testing"
+      src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&duration=2600&pause=700&center=true&vCenter=true&width=850&lines=Software+Tester+%7C+Manual%2C+API+%26+Automation+Testing;Software+Tester+%7C+Gold+E-commerce+%26+ERP;Selenium+%7C+TestNG+%7C+Postman+%7C+Cucumber;Flutter+%26+UX+Background+%7C+User-First+Testing"
       alt="Typing introduction"
     />
   </a>
@@ -43,7 +43,7 @@ I'm a Software Tester with hands-on experience in:
 - REST API testing using Postman
 - UI automation using Java, Selenium and TestNG
 - BDD scenarios using Cucumber and Gherkin
-- Healthcare workflows across HIS/ERP, EMR, RIS and PACS
+- Gold e-commerce platforms and ERP dashboards
 - Banking workflow testing and business-process validation
 - Basic performance testing using JMeter
 
@@ -55,15 +55,13 @@ I am currently preparing for the ISTQB Foundation Level certification.
 
 ## 💼 Current Role
 
-### Software Tester — MILLENSYS
+### Software Tester — Meras
 
-`November 2026 – Present`
+`October 2026 – Present`
 
-- Execute primarily manual functional, smoke, regression and end-to-end testing across healthcare software modules.
-- Work across HIS/ERP, EMR, RIS and PACS workflows.
-- Translate operational workflows and requirements into positive, negative and boundary test scenarios.
-- Validate UI behavior, workflow transitions and data accuracy.
-- Document defects with clear reproduction steps and evidence, then retest fixes to confirm resolution.
+- Test e-commerce platforms for selling gold and ERP dashboards.
+- Perform API testing for the applications and their services.
+- Perform performance testing to assess application responsiveness and stability.
 
 ---
 
