@@ -45,6 +45,8 @@ const List<String> kaTools = [
 
 /// certificates
 const String certificatePath = "/certificates";
+const String kaAreebCerti = "$basePath$certificatePath/areeb-appreciation.png";
+const String kaNtiCerti = "$basePath$certificatePath/nti-software-testing.png";
 const String kaAmitCerti = "$basePath$certificatePath/Amit.png";
 const String kaMachineLearningCerti = "$basePath$certificatePath/AI.jpg";
 const String kaOdcCerti = "$basePath$certificatePath/ODC.png";

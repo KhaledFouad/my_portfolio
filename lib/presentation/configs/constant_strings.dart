@@ -226,6 +226,16 @@ final List<Experience> ksExperiences = [
 ];
 final List<Certificate> ksCertificateList = [
   Certificate(
+    name: "QC Internship — Certificate of Appreciation (Areeb Technology)",
+    image: kaAreebCerti,
+    link: "",
+  ),
+  Certificate(
+    name: "Software Testing Engineer — Digital Egypt Youth (NTI)",
+    image: kaNtiCerti,
+    link: "",
+  ),
+  Certificate(
     name: "Flutter Diploma (Amit)",
     image: kaAmitCerti,
     link: "",

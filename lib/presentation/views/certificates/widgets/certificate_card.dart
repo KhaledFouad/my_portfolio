@@ -52,7 +52,9 @@ class AnimatedCertificateImage extends AnimatedWidget {
           borderRadius: BorderRadius.circular(s14),
           child: Image.asset(
             certificate.image,
-            fit: BoxFit.cover,
+            fit: BoxFit.contain,
+            semanticLabel: certificate.name,
+            filterQuality: FilterQuality.high,
             width: double.maxFinite,
             height: double.maxFinite,
           ),
@@ -111,16 +113,19 @@ class AnimatedCertificateImage extends AnimatedWidget {
       barrierDismissible: true,
       builder: (BuildContext dialogContext) {
         return AlertDialog(
+          insetPadding: const EdgeInsets.all(16),
           title: <Widget>[
-            Text(
+            Expanded(
+                child: Text(
               certificate.name,
               maxLines: 3,
               style: context.adaptive(
                 Theme.of(context).textTheme.bodySmall,
                 Theme.of(context).textTheme.bodyLarge,
               ),
-            ),
+            )),
             IconButton(
+              tooltip: 'Close',
               onPressed: () {
                 Navigator.of(dialogContext).pop();
               },
@@ -129,10 +134,18 @@ class AnimatedCertificateImage extends AnimatedWidget {
           ].addRow(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
           ),
-          content: AspectRatio(
-            aspectRatio: 9 / 10,
-            child: Image.asset(
-              certificate.image,
+          content: SizedBox(
+            width: 1000,
+            height: MediaQuery.sizeOf(dialogContext).height * 0.65,
+            child: InteractiveViewer(
+              minScale: 1,
+              maxScale: 5,
+              child: Image.asset(
+                certificate.image,
+                fit: BoxFit.contain,
+                semanticLabel: certificate.name,
+                filterQuality: FilterQuality.high,
+              ),
             ),
           ),
         );
